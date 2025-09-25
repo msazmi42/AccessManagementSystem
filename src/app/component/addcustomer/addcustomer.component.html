@@ -1,0 +1,54 @@
+<form [formGroup]="customerForm" (ngSubmit)="proceedCustomer()">
+    <mat-card>
+        <mat-card-header>
+            <h1>{{activatedroute ? 'Edit Customer' : 'Add Customer'}}</h1>
+        </mat-card-header>
+        <mat-card-content>
+            <mat-form-field>
+                <mat-label>Code</mat-label>
+                <input matInput formControlName="code">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Name</mat-label>
+                <input matInput formControlName="name">
+            </mat-form-field>
+            <mat-form-field class="div-50">
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email">
+            </mat-form-field>
+            <mat-form-field class="div-50">
+                <mat-label>Phone</mat-label>
+                <input matInput formControlName="phone">
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Credit Limit</mat-label>
+                <input matInput type="number" formControlName="creditlimit">
+            </mat-form-field>
+            <!-- <mat-form-field>
+                <mat-label>Status</mat-label>
+                <mat-select formControlName="isActive">
+                    <mat-option [value]="true">Active</mat-option>
+                    <mat-option [value]="false">Inactive</mat-option>
+                </mat-select>
+            </mat-form-field> -->
+            <div class="div-50">
+                <mat-checkbox formControlName="isActive">Is Active</mat-checkbox>
+            </div>
+            
+            <!-- <mat-form-field>
+                <mat-label>Status Name</mat-label>
+                <input matInput formControlName="statusname">
+            </mat-form-field> -->
+        </mat-card-content>
+        <mat-card-actions>
+            <div class="div-50">
+                <button type="submit" mat-raised-button color="primary">{{activatedroute?'Update':'Submit'}}</button>
+            </div>
+            <div class="div-50">
+                <button mat-raised-button color="accent" routerLink="/customer">Cancel</button>
+            </div>
+        </mat-card-actions>
+    </mat-card>
+
+
+</form>
